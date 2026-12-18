@@ -2,6 +2,13 @@
   box-sizing: border-box;
 }
 
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+}
+
 .app-main {
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
