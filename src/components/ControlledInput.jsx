@@ -7,7 +7,9 @@ const ControlledInput = ({ id, name, value, onChange, maxLength }) => (
     name={name}
     value={value}
     onChange={onChange}
-    className={value.length > maxLength ? 'input-too-long' : ''}
+    className={
+      value.length === 0 || value.length > maxLength ? 'input-too-long' : ''
+    }
   />
 );
 
