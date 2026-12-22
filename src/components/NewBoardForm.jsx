@@ -2,7 +2,7 @@ import { useId, useState } from 'react';
 import PropTypes from 'prop-types';
 import ControlledInput from './ControlledInput.jsx';
 
-const kDefaultFormState = { title: '', email: '' };
+const kDefaultFormState = { title: '', owner: '' };
 const MAX_INPUT_LENGTH = 40;
 
 const NewBoardForm = ({ onNewBoard }) => {
@@ -18,7 +18,7 @@ const NewBoardForm = ({ onNewBoard }) => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    onNewBoard({ title: formData.title, email: formData.email });
+    onNewBoard(formData);
     setFormData(kDefaultFormState);
   };
 
@@ -40,17 +40,17 @@ const NewBoardForm = ({ onNewBoard }) => {
             maxLength={MAX_INPUT_LENGTH}
           />
 
-          <label htmlFor={`email-${localId}`}>Owner's Email:</label>
+          <label htmlFor={`owner-${localId}`}>Owner's Name:</label>
           <ControlledInput
-            id={`email-${localId}`}
-            name="email"
-            value={formData.email}
+            id={`owner-${localId}`}
+            name="owner"
+            value={formData.owner}
             onChange={handleChange}
             maxLength={MAX_INPUT_LENGTH}
           />
 
           <p>
-            Preview: {formData.title} - {formData.email}
+            Preview: {formData.title} - {formData.owner}
           </p>
 
           <div>
@@ -60,9 +60,9 @@ const NewBoardForm = ({ onNewBoard }) => {
               value="submit"
               disabled={
                 formData.title.length === 0 ||
-                formData.email.length === 0 ||
+                formData.owner.length === 0 ||
                 formData.title.length > MAX_INPUT_LENGTH ||
-                formData.email.length > MAX_INPUT_LENGTH
+                formData.owner.length > MAX_INPUT_LENGTH
               }
             />
           </div>

@@ -8,6 +8,8 @@ import NewCardForm from './components/NewCardForm.jsx';
 // Backend URL from environment variables
 const VITE_APP_BACKEND_URL = import.meta.env.VITE_APP_BACKEND_URL;
 
+const DEFAULT_USER_EMAIL = 'ada@example.com';
+
 // Fetch all boards from the backend API
 const getAllBoardsAPI = async () => {
   try {
@@ -80,6 +82,9 @@ function App() {
   const [boardsData, setBoardsData] = useState([]);
   const [selectedBoardId, setSelectedBoardId] = useState(null);
 
+  // State to hold the email of the current user
+  const [userEmail, setUserEmail] = useState(DEFAULT_USER_EMAIL);
+
   const getAllBoards = async () => {
     const boards = await getAllBoardsAPI();
     const convertedBoards = boards.map(convertBoardFromAPI);
@@ -101,15 +106,15 @@ function App() {
 
   // Handle creating a new board
   const handleNewBoard = async (boardData) => {
-    const newBoard = await createBoardAPI(boardData.title, boardData.email);
+    const newBoard = await createBoardAPI(boardData.title, userEmail);
     if (newBoard) {
       setBoardsData((prevBoards) => [...prevBoards, newBoard]);
     }
   };
 
   // Handle creating a new card
-  const handleNewCard = async (message, email) => {
-    const newCard = await createCardAPI(message, selectedBoardId, email);
+  const handleNewCard = async (message) => {
+    const newCard = await createCardAPI(message, selectedBoardId, userEmail);
     if (newCard) {
       setBoardsData((prevBoards) =>
         prevBoards.map((board) =>
