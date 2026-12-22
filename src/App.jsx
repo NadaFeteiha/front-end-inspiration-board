@@ -3,6 +3,7 @@ import axios from 'axios';
 import Boards from './components/Boards.jsx';
 import './App.css';
 import NewBoardForm from './components/NewBoardForm.jsx';
+import NewCardForm from './components/NewCardForm.jsx';
 
 // Backend URL from environment variables
 const VITE_APP_BACKEND_URL = import.meta.env.VITE_APP_BACKEND_URL;
@@ -25,9 +26,23 @@ const convertBoardFromAPI = (apiBoard) => {
     title: apiBoard.title ? apiBoard.title : 'Untitled Board',
     owner: apiBoard.owner ? apiBoard.owner : 'Unknown Owner',
     boardId: apiBoard.board_id ? apiBoard.board_id : null,
+    cards: apiBoard.cards ? apiBoard.cards.map(convertCardFromAPI) : [],
   };
   delete newBoard.board_id;
   return newBoard;
+};
+
+// Convert API card data to the desired frontend format
+const convertCardFromAPI = (apiCard) => {
+  const newCard = {
+    ...apiCard,
+    message: apiCard.message ? apiCard.message : '',
+    cardId: apiCard.card_id ? apiCard.card_id : null,
+    likesCount: apiCard.likes_count ? apiCard.likes_count : 0,
+  };
+  delete newCard.card_id;
+  delete newCard.likes_count;
+  return newCard;
 };
 
 // Create a new board via the backend API
@@ -41,6 +56,21 @@ const createBoardAPI = async (title, email) => {
     return convertBoardFromAPI(response.data);
   } catch (error) {
     console.error('Error creating board:', error);
+    return null;
+  }
+};
+
+// Create a new card via the backend API
+const createCardAPI = async (message, boardId, email) => {
+  try {
+    const response = await axios.post(
+      `${VITE_APP_BACKEND_URL}/boards/${boardId}/cards`,
+      { message },
+      { headers: { 'X-User-Email': email } },
+    );
+    return convertCardFromAPI(response.data);
+  } catch (error) {
+    console.error('Error creating card:', error);
     return null;
   }
 };
@@ -77,6 +107,20 @@ function App() {
     }
   };
 
+  // Handle creating a new card
+  const handleNewCard = async (message, email) => {
+    const newCard = await createCardAPI(message, selectedBoardId, email);
+    if (newCard) {
+      setBoardsData((prevBoards) =>
+        prevBoards.map((board) =>
+          board.boardId === selectedBoardId
+            ? { ...board, cards: [...board.cards, newCard] }
+            : board,
+        ),
+      );
+    }
+  };
+
   return (
     <>
       <header className="app-header">
@@ -92,6 +136,7 @@ function App() {
         <aside className="forms-section">
           {/* Forms for adding new boards and cards will go here */}
           <NewBoardForm onNewBoard={handleNewBoard} />
+          {selectedBoard && <NewCardForm onNewCard={handleNewCard} />}
         </aside>
       </main>
     </>

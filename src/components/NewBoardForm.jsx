@@ -1,5 +1,6 @@
 import { useId, useState } from 'react';
 import PropTypes from 'prop-types';
+import ControlledInput from './ControlledInput.jsx';
 
 const kDefaultFormState = { title: '', email: '' };
 const MAX_INPUT_LENGTH = 40;
@@ -25,31 +26,28 @@ const NewBoardForm = ({ onNewBoard }) => {
     setIsVisible((prev) => !prev);
   };
 
-  const makeControlledInput = (inputName) => {
-    return (
-      <input
-        type="text"
-        id={`${inputName}-${localId}`}
-        name={inputName}
-        value={formData[inputName]}
-        onChange={handleChange}
-        className={
-          formData[inputName].length > MAX_INPUT_LENGTH ? 'input-too-long' : ''
-        }
-      />
-    );
-  };
-
   return (
     <div className="forms-container">
       <h2 className="section-badge">CREATE A NEW BOARD</h2>
       {isVisible ? (
         <form className="new-board-form" onSubmit={handleSubmit}>
           <label htmlFor={`title-${localId}`}>Title:</label>
-          {makeControlledInput('title')}
+          <ControlledInput
+            id={`title-${localId}`}
+            name="title"
+            value={formData.title}
+            onChange={handleChange}
+            maxLength={MAX_INPUT_LENGTH}
+          />
 
           <label htmlFor={`email-${localId}`}>Owner's Email:</label>
-          {makeControlledInput('email')}
+          <ControlledInput
+            id={`email-${localId}`}
+            name="email"
+            value={formData.email}
+            onChange={handleChange}
+            maxLength={MAX_INPUT_LENGTH}
+          />
 
           <p>
             Preview: {formData.title} - {formData.email}
