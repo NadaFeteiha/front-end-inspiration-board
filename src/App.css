@@ -18,7 +18,7 @@
   padding: 2rem;
 }
 
-.boards-section {
+.boards-section, .cards-section {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 2rem;
@@ -34,7 +34,8 @@
 
 .boards-container,
 .selected-board-container,
-.forms-container {
+.forms-container,
+.cards-container {
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
@@ -88,13 +89,14 @@
   letter-spacing: 0.04em;
 }
 
-.selected-board-details {
+.selected-board-details,
+.no-board-selected {
   margin: 0;
   font-size: 1.25rem;
   text-align: left;
 }
 
-.boards-box {
+.boards-box, .cards-box {
   width: 100%;
   height: 15rem;
   flex-shrink: 0;

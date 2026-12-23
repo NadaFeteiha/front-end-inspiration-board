@@ -1,99 +1,65 @@
 import { useState, useEffect } from 'react';
-import axios from 'axios';
 import Boards from './components/Boards.jsx';
 import './App.css';
+import Cards from './components/Cards.jsx';
 import NewBoardForm from './components/NewBoardForm.jsx';
 import NewCardForm from './components/NewCardForm.jsx';
-
-// Backend URL from environment variables
-const VITE_APP_BACKEND_URL = import.meta.env.VITE_APP_BACKEND_URL;
+import { APIClient, convertFromAPI, endpoints } from './api/index.js';
 
 const DEFAULT_USER_EMAIL = 'ada@example.com';
 
 // Fetch all boards from the backend API
-const getAllBoardsAPI = async () => {
-  try {
-    const response = await axios.get(`${VITE_APP_BACKEND_URL}/boards`);
-    return response.data;
-  } catch (error) {
-    console.error('Error fetching boards:', error);
-    return [];
-  }
-};
+const getAllBoardsAPI = async () => APIClient.get(endpoints.boards);
 
-// Convert API board data to the desired frontend format
-const convertBoardFromAPI = (apiBoard) => {
-  const newBoard = {
-    ...apiBoard,
-    title: apiBoard.title ? apiBoard.title : 'Untitled Board',
-    owner: apiBoard.owner ? apiBoard.owner : 'Unknown Owner',
-    boardId: apiBoard.board_id ? apiBoard.board_id : null,
-  };
-  delete newBoard.board_id;
-  return newBoard;
-};
-
-// Convert API card data to the desired frontend format
-const convertCardFromAPI = (apiCard) => {
-  const newCard = {
-    ...apiCard,
-    message: apiCard.message ? apiCard.message : '',
-    cardId: apiCard.card_id ? apiCard.card_id : null,
-    likesCount: apiCard.likes_count ? apiCard.likes_count : 0,
-  };
-  delete newCard.card_id;
-  delete newCard.likes_count;
-  return newCard;
-};
+// Fetch cards for a specific board
+const getCardsByBoardAPI = async (boardId) => APIClient.get(endpoints.boardCards(boardId), { boardId });
 
 // Create a new board via the backend API
 const createBoardAPI = async (title, email) => {
-  try {
-    const response = await axios.post(
-      `${VITE_APP_BACKEND_URL}/boards`,
-      { title },
-      { headers: { 'X-User-Email': email } },
-    );
-    return convertBoardFromAPI(response.data);
-  } catch (error) {
-    console.error('Error creating board:', error);
-    return null;
-  }
+  const response = await APIClient.post(endpoints.boards, { title }, {}, { headers: { 'X-User-Email': email } });
+  return response ? convertFromAPI(response, 'board') : null;
 };
 
 // Create a new card via the backend API
 const createCardAPI = async (message, boardId, email) => {
-  try {
-    const response = await axios.post(
-      `${VITE_APP_BACKEND_URL}/boards/${boardId}/cards`,
-      { message },
-      { headers: { 'X-User-Email': email } },
-    );
-    return convertCardFromAPI(response.data);
-  } catch (error) {
-    console.error('Error creating card:', error);
-    return null;
-  }
+  const response = await APIClient.post(
+    endpoints.boardCards(boardId),
+    { message },
+    { boardId },
+    { headers: { 'X-User-Email': email } }
+  );
+  return response ? convertFromAPI(response, 'card') : null;
 };
 
 function App() {
-  // State to hold the list of boards and the selected board
   const [boardsData, setBoardsData] = useState([]);
+  const [cardsData, setCardsData] = useState([]);
   const [selectedBoardId, setSelectedBoardId] = useState(null);
-
-  // State to hold the email of the current user
   const [userEmail, setUserEmail] = useState(DEFAULT_USER_EMAIL);
 
-  const getAllBoards = async () => {
-    const boards = await getAllBoardsAPI();
-    const convertedBoards = boards.map(convertBoardFromAPI);
-    setBoardsData(convertedBoards);
-  };
-
-  // Fetch boards when the component mounts
+  // Fetch all boards on mount
   useEffect(() => {
+    const getAllBoards = async () => {
+      const boards = await getAllBoardsAPI();
+      const convertedBoards = boards.map((b) => convertFromAPI(b, 'board'));
+      setBoardsData(convertedBoards);
+    };
     getAllBoards();
   }, []);
+
+  // Fetch cards when selected board changes
+  useEffect(() => {
+    if (selectedBoardId) {
+      const fetchCards = async () => {
+        const cards = await getCardsByBoardAPI(selectedBoardId);
+        const convertedCards = cards.map((c) => convertFromAPI(c, 'card'));
+        setCardsData(convertedCards);
+      };
+      fetchCards();
+    } else {
+      setCardsData([]);
+    }
+  }, [selectedBoardId]);
 
   const selectedBoard =
     boardsData.find((board) => board.boardId === selectedBoardId) ?? null;
@@ -135,6 +101,10 @@ function App() {
           boards={boardsData}
           selectedBoard={selectedBoard}
           onSelectBoard={handleSelectBoard}
+        />
+        <Cards
+          cards={cardsData}
+          selectedBoard={selectedBoard}
         />
 
         <aside className="forms-section">
