@@ -16,6 +16,7 @@ export const schemas = {
     cardId: { from: 'card_id', default: null },
     message: { from: 'message', default: '' },
     likesCount: { from: 'likes_count', default: 0 },
+    likedByMe: { from: 'liked_by_me', default: false },
     boardId: { from: 'board_id', default: null },
   },
 };
