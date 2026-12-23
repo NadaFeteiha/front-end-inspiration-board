@@ -1,6 +1,6 @@
 import { useId, useState } from 'react';
 import PropTypes from 'prop-types';
-import ControlledInput from './ControlledInput.jsx';
+import ControlledInput from '../../components/ControlledInput.jsx';
 
 const kDefaultMessage = '';
 const MAX_INPUT_LENGTH = 40;

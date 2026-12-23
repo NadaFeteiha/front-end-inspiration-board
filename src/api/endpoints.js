@@ -1,5 +1,7 @@
-// API endpoint definitions
+// API endpoint definitions. `:name` segments are filled in by APIClient.buildURL
 export const endpoints = {
   boards: '/boards',
-  boardCards: (boardId) => `/boards/:boardId/cards`,
+  boardCards: '/boards/:boardId/cards',
+  card: '/cards/:cardId',
+  cardLike: '/cards/:cardId/like',
 };

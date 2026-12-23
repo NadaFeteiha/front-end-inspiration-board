@@ -23,9 +23,14 @@ Cards.propTypes = {
     PropTypes.shape({
       cardId: PropTypes.number.isRequired,
       message: PropTypes.string.isRequired,
-      likes_count: PropTypes.number.isRequired,
+      likesCount: PropTypes.number.isRequired,
     }),
   ).isRequired,
+  selectedBoard: PropTypes.shape({
+    boardId: PropTypes.number,
+    title: PropTypes.string,
+    owner: PropTypes.string,
+  }),
 };
 
 export default Cards;
