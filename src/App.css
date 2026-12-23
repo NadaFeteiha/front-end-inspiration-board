@@ -4,6 +4,7 @@
 
 .app-header {
   padding: 1.25rem 2rem;
+  text-align: center;
   background: #1d1b26;
   border-bottom: 6px solid #ffd166;
 }
