@@ -19,6 +19,7 @@ export const schemas = {
     likedByMe: { from: 'liked_by_me', default: false },
     boardId: { from: 'board_id', default: null },
     userId: { from: 'user_id', default: null },
+    author: { from: 'author', default: null },
   },
 };
 

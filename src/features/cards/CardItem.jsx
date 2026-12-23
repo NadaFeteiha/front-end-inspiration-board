@@ -24,6 +24,7 @@ const CardItem = ({ card, isLoggedIn, onLikeCard, onUnlikeCard, onDeleteCard }) 
   return (
     <li className={`cards-list-item ${card.likedByMe ? 'liked' : ''}`}>
       <p className="card-message">{card.message}</p>
+      {card.author && <p className="card-author">— {card.author}</p>}
       <div className="card-actions">
         <p className="card-likes">{card.likesCount} 💗</p>
         {isLoggedIn && (
@@ -59,6 +60,7 @@ CardItem.propTypes = {
     message: PropTypes.string.isRequired,
     likesCount: PropTypes.number.isRequired,
     likedByMe: PropTypes.bool.isRequired,
+    author: PropTypes.string,
   }).isRequired,
   isLoggedIn: PropTypes.bool.isRequired,
   onLikeCard: PropTypes.func.isRequired,
