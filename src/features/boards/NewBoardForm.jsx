@@ -26,7 +26,7 @@ const NewBoardForm = ({ onNewBoard }) => {
 
   return (
     <div className="forms-container">
-      <h2 className="section-badge">CREATE A NEW BOARD</h2>
+      <h2 className="section-badge">New Board</h2>
       {isVisible ? (
         <form className="new-board-form" onSubmit={handleSubmit}>
           <label htmlFor={`title-${localId}`}>Title:</label>
@@ -44,7 +44,7 @@ const NewBoardForm = ({ onNewBoard }) => {
             <input
               className="new-board-submit-button"
               type="submit"
-              value="submit"
+              value="Create Board"
               disabled={title.length === 0 || title.length > MAX_INPUT_LENGTH}
             />
           </div>
@@ -54,7 +54,7 @@ const NewBoardForm = ({ onNewBoard }) => {
       )}
 
       <span onClick={handleToggleVisibility} className="toggle-visibility">
-        {isVisible ? 'Hide New Board Form' : 'Show New Board Form'}
+        {isVisible ? 'Hide form' : 'Show New Board form'}
       </span>
     </div>
   );

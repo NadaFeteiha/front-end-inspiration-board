@@ -25,7 +25,7 @@ const CardItem = ({ card, isLoggedIn, onLikeCard, onUnlikeCard, onDeleteCard }) 
     <li className={`cards-list-item ${card.likedByMe ? 'liked' : ''}`}>
       <p className="card-message">{card.message}</p>
       <div className="card-actions">
-        <p className="card-likes">Likes: {card.likesCount}</p>
+        <p className="card-likes">{card.likesCount} 💗</p>
         {isLoggedIn && (
           <>
             <button
@@ -43,7 +43,7 @@ const CardItem = ({ card, isLoggedIn, onLikeCard, onUnlikeCard, onDeleteCard }) 
               onClick={handleDelete}
               disabled={isBusy}
             >
-              delete
+              Delete
             </button>
           </>
         )}

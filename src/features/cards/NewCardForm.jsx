@@ -21,7 +21,7 @@ const NewCardForm = ({ onNewCard }) => {
 
   return (
     <div className="forms-container">
-      <h2 className="section-badge">CREATE A NEW CARD</h2>
+      <h2 className="section-badge">New Card</h2>
       <form className="new-card-form" onSubmit={handleSubmit}>
         <label htmlFor={`message-${localId}`}>Message:</label>
         <ControlledInput
@@ -38,7 +38,7 @@ const NewCardForm = ({ onNewCard }) => {
           <input
             className="new-card-submit-button"
             type="submit"
-            value="submit"
+            value="Add Card"
             disabled={message.length === 0 || message.length > MAX_INPUT_LENGTH}
           />
         </div>

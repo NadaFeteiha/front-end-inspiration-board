@@ -16,11 +16,13 @@ const Cards = ({ cards, selectedBoard, isLoggedIn, onLikeCard, onUnlikeCard, onD
   return (
     <section className="cards-section">
       <div className="cards-container">
-        <h2 className="section-badge">CARDS</h2>
+        <h2 className="section-badge">
+          {selectedBoard ? `Cards for ${selectedBoard.title}` : 'Cards'}
+        </h2>
         {selectedBoard ? (
           <ol className="cards-box">{cardList}</ol>
         ) : (
-          <p className="no-board-selected">Select a Board to view its cards!</p>
+          <p className="no-board-selected">Pick a board to see its cards ✨</p>
         )}
       </div>
     </section>
