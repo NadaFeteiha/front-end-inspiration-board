@@ -1,33 +1,14 @@
 import { useState, useEffect } from 'react';
-import axios from 'axios';
 import Boards from './components/Boards.jsx';
 import './App.css';
 import Cards from './components/Cards.jsx';
-
-// Backend URL from environment variables
-const VITE_APP_BACKEND_URL = import.meta.env.VITE_APP_BACKEND_URL;
+import APIClient from './api/client.js';
 
 // Fetch all boards from the backend API
-const getAllBoardsAPI = async () => {
-  try {
-    const response = await axios.get(`${VITE_APP_BACKEND_URL}/boards`);
-    return response.data;
-  } catch (error) {
-    console.error('Error fetching boards:', error);
-    return [];
-  }
-};
+const getAllBoardsAPI = async () => APIClient.get('/boards');
 
 // Fetch cards for a specific board
-const getCardsByBoardAPI = async (boardId) => {
-  try {
-    const response = await axios.get(`${VITE_APP_BACKEND_URL}/boards/${boardId}/cards`);
-    return response.data;
-  } catch (error) {
-    console.error(`Error fetching cards for board ${boardId}:`, error);
-    return [];
-  }
-};
+const getCardsByBoardAPI = async (boardId) => APIClient.get('/boards/:boardId/cards', { boardId });
 
 // Define transformation schemas for each model type
 const schemas = {
