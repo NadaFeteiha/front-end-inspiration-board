@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import axios from 'axios';
 import Boards from './components/Boards.jsx';
 import './App.css';
+import Cards from './components/Cards.jsx';
 
 // Backend URL from environment variables
 const VITE_APP_BACKEND_URL = import.meta.env.VITE_APP_BACKEND_URL;
@@ -63,6 +64,10 @@ function App() {
           boards={boardsData}
           selectedBoard={selectedBoard}
           onSelectBoard={handleSelectBoard}
+        />
+        <Cards
+          cards={selectedBoard ? selectedBoard.cards : []}
+          selectedBoard={selectedBoard}
         />
 
         <aside className="forms-container">
