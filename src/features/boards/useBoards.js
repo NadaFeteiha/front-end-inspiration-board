@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { createBoard, getAllBoards } from '../../api/index.js';
 
-// Loads all boards and exposes a way to add a new one
 const useBoards = (userEmail) => {
   const [boards, setBoards] = useState([]);
 

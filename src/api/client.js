@@ -54,7 +54,6 @@ const APIClient = {
     }
   },
 
-  // DELETE responses are usually empty (204), so report success as a boolean
   async delete(path, slugs = {}, config = {}) {
     try {
       await axios.delete(this.buildURL(path, slugs), config);
@@ -66,8 +65,6 @@ const APIClient = {
   },
 };
 
-// Request config that identifies the current user to the backend.
-// Logged-out users (no email) send no header.
 export const userConfig = (email) =>
   email ? { headers: { 'X-User-Email': email } } : {};
 

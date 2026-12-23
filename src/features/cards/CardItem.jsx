@@ -2,7 +2,6 @@ import { useState } from 'react';
 import PropTypes from 'prop-types';
 
 const CardItem = ({ card, isLoggedIn, onLikeCard, onUnlikeCard, onDeleteCard }) => {
-  // Disable the buttons while a request is in flight so double clicks don't send twice
   const [isBusy, setIsBusy] = useState(false);
   const [error, setError] = useState('');
 
