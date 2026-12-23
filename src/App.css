@@ -127,3 +127,54 @@
   font-weight: 700;
   background: #eaeaea;
 }
+
+.cards-list-item {
+  padding: 0.5rem 1rem;
+  border-bottom: 1px solid #dddddd;
+  overflow-wrap: anywhere;
+}
+
+.cards-list-item.liked {
+  background: #fff4d6;
+  border-left: 4px solid #f0a500;
+}
+
+.card-message {
+  margin: 0 0 0.25rem;
+}
+
+.card-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.card-likes {
+  margin: 0;
+}
+
+.card-like-button,
+.card-delete-button {
+  cursor: pointer;
+  border: 2px solid #000000;
+  background: #ffffff;
+  padding: 0.15rem 0.6rem;
+  font-size: 0.9rem;
+}
+
+.cards-list-item.liked .card-like-button {
+  background: #f0a500;
+  font-weight: 700;
+}
+
+.card-like-button:disabled,
+.card-delete-button:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.card-error {
+  margin: 0.25rem 0 0;
+  color: #c00000;
+  font-size: 0.85rem;
+}

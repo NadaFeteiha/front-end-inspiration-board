@@ -14,7 +14,11 @@ function App() {
   const [selectedBoardId, setSelectedBoardId] = useState(null);
 
   const { boards, addBoard } = useBoards(userEmail);
-  const { cards, addCard } = useCards(selectedBoardId, userEmail);
+  const { cards, addCard, likeCard, unlikeCard, removeCard } = useCards(
+    selectedBoardId,
+    userEmail,
+  );
+  const isLoggedIn = Boolean(userEmail);
 
   const selectedBoard = boards.find((board) => board.boardId === selectedBoardId) ?? null;
 
@@ -29,7 +33,14 @@ function App() {
           selectedBoard={selectedBoard}
           onSelectBoard={setSelectedBoardId}
         />
-        <Cards cards={cards} selectedBoard={selectedBoard} />
+        <Cards
+          cards={cards}
+          selectedBoard={selectedBoard}
+          isLoggedIn={isLoggedIn}
+          onLikeCard={likeCard}
+          onUnlikeCard={unlikeCard}
+          onDeleteCard={removeCard}
+        />
 
         <aside className="forms-section">
           <NewBoardForm onNewBoard={addBoard} />

@@ -1,10 +1,55 @@
+import { useState } from 'react';
 import PropTypes from 'prop-types';
 
-const CardItem = ({ card }) => {
+const CardItem = ({ card, isLoggedIn, onLikeCard, onUnlikeCard, onDeleteCard }) => {
+  // Disable the buttons while a request is in flight so double clicks don't send twice
+  const [isBusy, setIsBusy] = useState(false);
+  const [error, setError] = useState('');
+
+  const runAction = async (action, errorMessage) => {
+    setIsBusy(true);
+    setError('');
+    const ok = await action(card.cardId);
+    if (!ok) setError(errorMessage);
+    setIsBusy(false);
+  };
+
+  const handleToggleLike = () =>
+    card.likedByMe
+      ? runAction(onUnlikeCard, 'Could not remove your +1.')
+      : runAction(onLikeCard, 'Could not +1 this card.');
+
+  const handleDelete = () =>
+    runAction(onDeleteCard, 'Could not delete this card. Only its creator or the board owner can.');
+
   return (
-    <li className="cards-list-item">
+    <li className={`cards-list-item ${card.likedByMe ? 'liked' : ''}`}>
       <p className="card-message">{card.message}</p>
-      <p className="card-likes">Likes: {card.likesCount}</p>
+      <div className="card-actions">
+        <p className="card-likes">Likes: {card.likesCount}</p>
+        {isLoggedIn && (
+          <>
+            <button
+              type="button"
+              className="card-like-button"
+              onClick={handleToggleLike}
+              disabled={isBusy}
+              aria-pressed={card.likedByMe}
+            >
+              +1
+            </button>
+            <button
+              type="button"
+              className="card-delete-button"
+              onClick={handleDelete}
+              disabled={isBusy}
+            >
+              delete
+            </button>
+          </>
+        )}
+      </div>
+      {error && <p className="card-error">{error}</p>}
     </li>
   );
 };
@@ -14,7 +59,12 @@ CardItem.propTypes = {
     cardId: PropTypes.number.isRequired,
     message: PropTypes.string.isRequired,
     likesCount: PropTypes.number.isRequired,
+    likedByMe: PropTypes.bool.isRequired,
   }).isRequired,
+  isLoggedIn: PropTypes.bool.isRequired,
+  onLikeCard: PropTypes.func.isRequired,
+  onUnlikeCard: PropTypes.func.isRequired,
+  onDeleteCard: PropTypes.func.isRequired,
 };
 
 export default CardItem;
