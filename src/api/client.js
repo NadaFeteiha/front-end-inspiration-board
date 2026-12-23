@@ -14,9 +14,9 @@ const APIClient = {
     return url;
   },
 
-  async get(path, slugs = {}) {
+  async get(path, slugs = {}, config = {}) {
     try {
-      const response = await axios.get(this.buildURL(path, slugs));
+      const response = await axios.get(this.buildURL(path, slugs), config);
       return response.data;
     } catch (error) {
       console.error(`Error GET ${path}:`, error);
@@ -24,9 +24,9 @@ const APIClient = {
     }
   },
 
-  async post(path, data, slugs = {}) {
+  async post(path, data, slugs = {}, config = {}) {
     try {
-      const response = await axios.post(this.buildURL(path, slugs), data);
+      const response = await axios.post(this.buildURL(path, slugs), data, config);
       return response.data;
     } catch (error) {
       console.error(`Error POST ${path}:`, error);
@@ -34,9 +34,9 @@ const APIClient = {
     }
   },
 
-  async put(path, data, slugs = {}) {
+  async put(path, data, slugs = {}, config = {}) {
     try {
-      const response = await axios.put(this.buildURL(path, slugs), data);
+      const response = await axios.put(this.buildURL(path, slugs), data, config);
       return response.data;
     } catch (error) {
       console.error(`Error PUT ${path}:`, error);
@@ -44,9 +44,9 @@ const APIClient = {
     }
   },
 
-  async patch(path, data, slugs = {}) {
+  async patch(path, data, slugs = {}, config = {}) {
     try {
-      const response = await axios.patch(this.buildURL(path, slugs), data);
+      const response = await axios.patch(this.buildURL(path, slugs), data, config);
       return response.data;
     } catch (error) {
       console.error(`Error PATCH ${path}:`, error);
@@ -54,9 +54,9 @@ const APIClient = {
     }
   },
 
-  async delete(path, slugs = {}) {
+  async delete(path, slugs = {}, config = {}) {
     try {
-      const response = await axios.delete(this.buildURL(path, slugs));
+      const response = await axios.delete(this.buildURL(path, slugs), config);
       return response.data;
     } catch (error) {
       console.error(`Error DELETE ${path}:`, error);

@@ -2,53 +2,40 @@ import { useState, useEffect } from 'react';
 import Boards from './components/Boards.jsx';
 import './App.css';
 import Cards from './components/Cards.jsx';
-import APIClient from './api/client.js';
+import NewBoardForm from './components/NewBoardForm.jsx';
+import NewCardForm from './components/NewCardForm.jsx';
+import { APIClient, convertFromAPI, endpoints } from './api/index.js';
+
+const DEFAULT_USER_EMAIL = 'ada@example.com';
 
 // Fetch all boards from the backend API
-const getAllBoardsAPI = async () => APIClient.get('/boards');
+const getAllBoardsAPI = async () => APIClient.get(endpoints.boards);
 
 // Fetch cards for a specific board
-const getCardsByBoardAPI = async (boardId) => APIClient.get('/boards/:boardId/cards', { boardId });
+const getCardsByBoardAPI = async (boardId) => APIClient.get(endpoints.boardCards(boardId), { boardId });
 
-// Define transformation schemas for each model type
-const schemas = {
-  board: {
-    boardId: { from: 'board_id', default: null },
-    title: { from: 'title', default: 'Untitled Board' },
-    owner: { from: 'owner', default: 'Unknown Owner' },
-    cards: { from: 'cards', default: [] },
-  },
-  user: {
-    userId: { from: 'user_id', default: null },
-    name: { from: 'name', default: 'Unknown User' },
-    email: { from: 'email', default: '' },
-  },
-  card: {
-    cardId: { from: 'card_id', default: null },
-    title: { from: 'title', default: 'Untitled Card' },
-    description: { from: 'description', default: '' },
-    boardId: { from: 'board_id', default: null },
-  },
+// Create a new board via the backend API
+const createBoardAPI = async (title, email) => {
+  const response = await APIClient.post(endpoints.boards, { title }, {}, { headers: { 'X-User-Email': email } });
+  return response ? convertFromAPI(response, 'board') : null;
 };
 
-// Convert API data to frontend format
-const convertFromAPI = (apiData, modelType = 'board') => {
-  const schema = schemas[modelType];
-  const result = {};
-  
-  for (const [key, config] of Object.entries(schema)) {
-    const { from, default: defaultValue, transform } = config;
-    let value = apiData[from] ?? defaultValue;
-    result[key] = transform ? transform(value) : value;
-  }
-  
-  return result;
+// Create a new card via the backend API
+const createCardAPI = async (message, boardId, email) => {
+  const response = await APIClient.post(
+    endpoints.boardCards(boardId),
+    { message },
+    { boardId },
+    { headers: { 'X-User-Email': email } }
+  );
+  return response ? convertFromAPI(response, 'card') : null;
 };
 
 function App() {
   const [boardsData, setBoardsData] = useState([]);
   const [cardsData, setCardsData] = useState([]);
   const [selectedBoardId, setSelectedBoardId] = useState(null);
+  const [userEmail, setUserEmail] = useState(DEFAULT_USER_EMAIL);
 
   // Fetch all boards on mount
   useEffect(() => {
@@ -82,6 +69,28 @@ function App() {
     setSelectedBoardId(boardId);
   };
 
+  // Handle creating a new board
+  const handleNewBoard = async (title) => {
+    const newBoard = await createBoardAPI(title, userEmail);
+    if (newBoard) {
+      setBoardsData((prevBoards) => [...prevBoards, newBoard]);
+    }
+  };
+
+  // Handle creating a new card
+  const handleNewCard = async (message) => {
+    const newCard = await createCardAPI(message, selectedBoardId, userEmail);
+    // if (newCard) {
+    //   setBoardsData((prevBoards) =>
+    //     prevBoards.map((board) =>
+    //       board.boardId === selectedBoardId
+    //         ? { ...board, cards: [...board.cards, newCard] }
+    //         : board,
+    //     ),
+    //   );
+    // }
+  };
+
   return (
     <>
       <header className="app-header">
@@ -98,8 +107,10 @@ function App() {
           selectedBoard={selectedBoard}
         />
 
-        <aside className="forms-container">
+        <aside className="forms-section">
           {/* Forms for adding new boards and cards will go here */}
+          <NewBoardForm onNewBoard={handleNewBoard} />
+          {selectedBoard && <NewCardForm onNewCard={handleNewCard} />}
         </aside>
       </main>
     </>

@@ -20,15 +20,11 @@ const Boards = ({ boards, selectedBoard, onSelectBoard }) => {
 
       <div className="selected-board-container">
         <h2 className="section-badge">SELECTED BOARD</h2>
-        {selectedBoard ? (
-          <p className="selected-board-details">
-            {selectedBoard.title} - {selectedBoard.owner}
-          </p>
-        ) : (
-          <p className="selected-board-details">
-            Select a Board from the Board List!
-          </p>
-        )}
+        <p className="selected-board-details">
+          {selectedBoard
+            ? `${selectedBoard.title} - ${selectedBoard.owner}`
+            : 'Select a Board from the Board List!'}
+        </p>
       </div>
     </section>
   );
