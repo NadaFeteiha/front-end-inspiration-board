@@ -2,24 +2,22 @@ import { useId, useState } from 'react';
 import PropTypes from 'prop-types';
 import ControlledInput from './ControlledInput.jsx';
 
-const kDefaultFormState = { title: '', owner: '' };
+const kDefaultTitle = '';
 const MAX_INPUT_LENGTH = 40;
 
 const NewBoardForm = ({ onNewBoard }) => {
   const localId = useId();
-  const [formData, setFormData] = useState(kDefaultFormState);
+  const [title, setTitle] = useState(kDefaultTitle);
   const [isVisible, setIsVisible] = useState(true);
 
   const handleChange = (e) => {
-    const value = e.target.value;
-    const name = e.target.name;
-    setFormData((prev) => ({ ...prev, [name]: value }));
+    setTitle(e.target.value);
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    onNewBoard(formData);
-    setFormData(kDefaultFormState);
+    onNewBoard(title);
+    setTitle(kDefaultTitle);
   };
 
   const handleToggleVisibility = () => {
@@ -35,35 +33,19 @@ const NewBoardForm = ({ onNewBoard }) => {
           <ControlledInput
             id={`title-${localId}`}
             name="title"
-            value={formData.title}
+            value={title}
             onChange={handleChange}
             maxLength={MAX_INPUT_LENGTH}
           />
 
-          <label htmlFor={`owner-${localId}`}>Owner's Name:</label>
-          <ControlledInput
-            id={`owner-${localId}`}
-            name="owner"
-            value={formData.owner}
-            onChange={handleChange}
-            maxLength={MAX_INPUT_LENGTH}
-          />
-
-          <p>
-            Preview: {formData.title} - {formData.owner}
-          </p>
+          <p>Preview: {title}</p>
 
           <div>
             <input
               className="new-board-submit-button"
               type="submit"
               value="submit"
-              disabled={
-                formData.title.length === 0 ||
-                formData.owner.length === 0 ||
-                formData.title.length > MAX_INPUT_LENGTH ||
-                formData.owner.length > MAX_INPUT_LENGTH
-              }
+              disabled={title.length === 0 || title.length > MAX_INPUT_LENGTH}
             />
           </div>
         </form>

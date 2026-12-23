@@ -28,7 +28,6 @@ const convertBoardFromAPI = (apiBoard) => {
     title: apiBoard.title ? apiBoard.title : 'Untitled Board',
     owner: apiBoard.owner ? apiBoard.owner : 'Unknown Owner',
     boardId: apiBoard.board_id ? apiBoard.board_id : null,
-    cards: apiBoard.cards ? apiBoard.cards.map(convertCardFromAPI) : [],
   };
   delete newBoard.board_id;
   return newBoard;
@@ -105,8 +104,8 @@ function App() {
   };
 
   // Handle creating a new board
-  const handleNewBoard = async (boardData) => {
-    const newBoard = await createBoardAPI(boardData.title, userEmail);
+  const handleNewBoard = async (title) => {
+    const newBoard = await createBoardAPI(title, userEmail);
     if (newBoard) {
       setBoardsData((prevBoards) => [...prevBoards, newBoard]);
     }
@@ -115,15 +114,15 @@ function App() {
   // Handle creating a new card
   const handleNewCard = async (message) => {
     const newCard = await createCardAPI(message, selectedBoardId, userEmail);
-    if (newCard) {
-      setBoardsData((prevBoards) =>
-        prevBoards.map((board) =>
-          board.boardId === selectedBoardId
-            ? { ...board, cards: [...board.cards, newCard] }
-            : board,
-        ),
-      );
-    }
+    // if (newCard) {
+    //   setBoardsData((prevBoards) =>
+    //     prevBoards.map((board) =>
+    //       board.boardId === selectedBoardId
+    //         ? { ...board, cards: [...board.cards, newCard] }
+    //         : board,
+    //     ),
+    //   );
+    // }
   };
 
   return (

@@ -15,7 +15,7 @@ const NewCardForm = ({ onNewCard }) => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    onNewCard({ message });
+    onNewCard(message);
     setMessage(kDefaultMessage);
   };
 
