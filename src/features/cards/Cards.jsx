@@ -1,8 +1,13 @@
+import { useId, useState } from 'react';
 import PropTypes from 'prop-types';
 import CardItem from './CardItem.jsx';
+import { SORT_OPTIONS, sortCards } from './sortCards.js';
 
 const Cards = ({ cards, selectedBoard, isLoggedIn, onLikeCard, onUnlikeCard, onDeleteCard }) => {
-  const cardList = cards.map((card) => (
+  const sortId = useId();
+  const [sortBy, setSortBy] = useState('id');
+
+  const cardList = sortCards(cards, sortBy).map((card) => (
     <CardItem
       key={card.cardId}
       card={card}
@@ -20,7 +25,19 @@ const Cards = ({ cards, selectedBoard, isLoggedIn, onLikeCard, onUnlikeCard, onD
           {selectedBoard ? `Cards for ${selectedBoard.title}` : 'Cards'}
         </h2>
         {selectedBoard ? (
-          <ol className="cards-box">{cardList}</ol>
+          <>
+            <div className="cards-sort">
+              <label htmlFor={sortId}>Sort by:</label>
+              <select id={sortId} value={sortBy} onChange={(e) => setSortBy(e.target.value)}>
+                {SORT_OPTIONS.map((option) => (
+                  <option key={option.value} value={option.value}>
+                    {option.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <ol className="cards-box">{cardList}</ol>
+          </>
         ) : (
           <p className="no-board-selected">Pick a board to see its cards ✨</p>
         )}
