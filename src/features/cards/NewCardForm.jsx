@@ -1,6 +1,6 @@
 import { useId, useState } from 'react';
 import PropTypes from 'prop-types';
-import ControlledInput from './ControlledInput.jsx';
+import ControlledInput from '../../components/ControlledInput.jsx';
 
 const kDefaultMessage = '';
 const MAX_INPUT_LENGTH = 40;
@@ -13,15 +13,18 @@ const NewCardForm = ({ onNewCard }) => {
     setMessage(e.target.value);
   };
 
-  const handleSubmit = (e) => {
+  const isInvalid = message.trim().length === 0 || message.length > MAX_INPUT_LENGTH;
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    onNewCard(message);
-    setMessage(kDefaultMessage);
+    if (isInvalid) return;
+    const created = await onNewCard(message.trim());
+    if (created) setMessage(kDefaultMessage);
   };
 
   return (
     <div className="forms-container">
-      <h2 className="section-badge">CREATE A NEW CARD</h2>
+      <h2 className="section-badge">New Card</h2>
       <form className="new-card-form" onSubmit={handleSubmit}>
         <label htmlFor={`message-${localId}`}>Message:</label>
         <ControlledInput
@@ -38,8 +41,8 @@ const NewCardForm = ({ onNewCard }) => {
           <input
             className="new-card-submit-button"
             type="submit"
-            value="submit"
-            disabled={message.length === 0 || message.length > MAX_INPUT_LENGTH}
+            value="Add Card"
+            disabled={isInvalid}
           />
         </div>
       </form>

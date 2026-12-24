@@ -18,6 +18,9 @@ export const schemas = {
     likesCount: { from: 'likes_count', default: 0 },
     likedByMe: { from: 'liked_by_me', default: false },
     boardId: { from: 'board_id', default: null },
+    userId: { from: 'user_id', default: null },
+    author: { from: 'author', default: null },
+    canDelete: { from: 'can_delete', default: false },
   },
 };
 

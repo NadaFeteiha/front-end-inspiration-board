@@ -1,6 +1,6 @@
 import { useId, useState } from 'react';
 import PropTypes from 'prop-types';
-import ControlledInput from './ControlledInput.jsx';
+import ControlledInput from '../../components/ControlledInput.jsx';
 
 const kDefaultTitle = '';
 const MAX_INPUT_LENGTH = 40;
@@ -14,10 +14,13 @@ const NewBoardForm = ({ onNewBoard }) => {
     setTitle(e.target.value);
   };
 
-  const handleSubmit = (e) => {
+  const isInvalid = title.trim().length === 0 || title.length > MAX_INPUT_LENGTH;
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    onNewBoard(title);
-    setTitle(kDefaultTitle);
+    if (isInvalid) return;
+    const created = await onNewBoard(title.trim());
+    if (created) setTitle(kDefaultTitle);
   };
 
   const handleToggleVisibility = () => {
@@ -26,7 +29,7 @@ const NewBoardForm = ({ onNewBoard }) => {
 
   return (
     <div className="forms-container">
-      <h2 className="section-badge">CREATE A NEW BOARD</h2>
+      <h2 className="section-badge">New Board</h2>
       {isVisible ? (
         <form className="new-board-form" onSubmit={handleSubmit}>
           <label htmlFor={`title-${localId}`}>Title:</label>
@@ -44,8 +47,8 @@ const NewBoardForm = ({ onNewBoard }) => {
             <input
               className="new-board-submit-button"
               type="submit"
-              value="submit"
-              disabled={title.length === 0 || title.length > MAX_INPUT_LENGTH}
+              value="Create Board"
+              disabled={isInvalid}
             />
           </div>
         </form>
@@ -54,7 +57,7 @@ const NewBoardForm = ({ onNewBoard }) => {
       )}
 
       <span onClick={handleToggleVisibility} className="toggle-visibility">
-        {isVisible ? 'Hide New Board Form' : 'Show New Board Form'}
+        {isVisible ? 'Hide form' : 'Show New Board form'}
       </span>
     </div>
   );
