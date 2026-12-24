@@ -19,7 +19,7 @@ const CardItem = ({ card, isLoggedIn, onLikeCard, onUnlikeCard, onDeleteCard }) 
       : runAction(onLikeCard, 'Could not +1 this card.');
 
   const handleDelete = () =>
-    runAction(onDeleteCard, 'Could not delete this card. Only its creator or the board owner can.');
+    runAction(onDeleteCard, 'Could not delete this card.');
 
   return (
     <li className={`cards-list-item ${card.likedByMe ? 'liked' : ''}`}>
@@ -38,14 +38,16 @@ const CardItem = ({ card, isLoggedIn, onLikeCard, onUnlikeCard, onDeleteCard }) 
             >
               +1
             </button>
-            <button
-              type="button"
-              className="card-delete-button"
-              onClick={handleDelete}
-              disabled={isBusy}
-            >
-              Delete
-            </button>
+            {card.canDelete && (
+              <button
+                type="button"
+                className="card-delete-button"
+                onClick={handleDelete}
+                disabled={isBusy}
+              >
+                Delete
+              </button>
+            )}
           </>
         )}
       </div>
@@ -61,6 +63,7 @@ CardItem.propTypes = {
     likesCount: PropTypes.number.isRequired,
     likedByMe: PropTypes.bool.isRequired,
     author: PropTypes.string,
+    canDelete: PropTypes.bool,
   }).isRequired,
   isLoggedIn: PropTypes.bool.isRequired,
   onLikeCard: PropTypes.func.isRequired,

@@ -20,6 +20,7 @@ export const schemas = {
     boardId: { from: 'board_id', default: null },
     userId: { from: 'user_id', default: null },
     author: { from: 'author', default: null },
+    canDelete: { from: 'can_delete', default: false },
   },
 };
 
