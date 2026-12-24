@@ -28,6 +28,7 @@ const useCards = (boardId, userEmail) => {
     if (newCard) {
       updateCards((prevCards) => [...prevCards, newCard]);
     }
+    return Boolean(newCard);
   };
 
   const setLiked = async (cardId, liked) => {

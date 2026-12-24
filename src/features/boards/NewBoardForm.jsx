@@ -14,10 +14,13 @@ const NewBoardForm = ({ onNewBoard }) => {
     setTitle(e.target.value);
   };
 
-  const handleSubmit = (e) => {
+  const isInvalid = title.trim().length === 0 || title.length > MAX_INPUT_LENGTH;
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    onNewBoard(title);
-    setTitle(kDefaultTitle);
+    if (isInvalid) return;
+    const created = await onNewBoard(title.trim());
+    if (created) setTitle(kDefaultTitle);
   };
 
   const handleToggleVisibility = () => {
@@ -45,7 +48,7 @@ const NewBoardForm = ({ onNewBoard }) => {
               className="new-board-submit-button"
               type="submit"
               value="Create Board"
-              disabled={title.length === 0 || title.length > MAX_INPUT_LENGTH}
+              disabled={isInvalid}
             />
           </div>
         </form>

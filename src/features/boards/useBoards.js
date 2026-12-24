@@ -19,6 +19,7 @@ const useBoards = (userEmail) => {
     if (newBoard) {
       setBoards((prevBoards) => [...prevBoards, newBoard]);
     }
+    return Boolean(newBoard);
   };
 
   return { boards, addBoard };

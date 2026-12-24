@@ -13,10 +13,13 @@ const NewCardForm = ({ onNewCard }) => {
     setMessage(e.target.value);
   };
 
-  const handleSubmit = (e) => {
+  const isInvalid = message.trim().length === 0 || message.length > MAX_INPUT_LENGTH;
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    onNewCard(message);
-    setMessage(kDefaultMessage);
+    if (isInvalid) return;
+    const created = await onNewCard(message.trim());
+    if (created) setMessage(kDefaultMessage);
   };
 
   return (
@@ -39,7 +42,7 @@ const NewCardForm = ({ onNewCard }) => {
             className="new-card-submit-button"
             type="submit"
             value="Add Card"
-            disabled={message.length === 0 || message.length > MAX_INPUT_LENGTH}
+            disabled={isInvalid}
           />
         </div>
       </form>
