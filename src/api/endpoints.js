@@ -1,5 +1,7 @@
 // API endpoint definitions
 export const endpoints = {
   boards: '/boards',
-  boardCards: (boardId) => `/boards/:boardId/cards`,
+  boardCards: '/boards/:boardId/cards',
+  card: '/cards/:cardId',
+  cardLike: '/cards/:cardId/like',
 };

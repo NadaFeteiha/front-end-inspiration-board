@@ -9,7 +9,7 @@ const APIClient = {
   buildURL(path, slugs = {}) {
     let url = `${this.baseURL}${path}`;
     for (const [key, value] of Object.entries(slugs)) {
-      url = url.replace(`:${key}`, value);
+      url = url.replace(`:${key}`, encodeURIComponent(value));
     }
     return url;
   },
@@ -56,13 +56,16 @@ const APIClient = {
 
   async delete(path, slugs = {}, config = {}) {
     try {
-      const response = await axios.delete(this.buildURL(path, slugs), config);
-      return response.data;
+      await axios.delete(this.buildURL(path, slugs), config);
+      return true;
     } catch (error) {
       console.error(`Error DELETE ${path}:`, error);
-      return null;
+      return false;
     }
   },
 };
+
+export const userConfig = (email) =>
+  email ? { headers: { 'X-User-Email': email } } : {};
 
 export default APIClient;
