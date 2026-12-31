@@ -1,57 +1,26 @@
-import { useState, useEffect } from 'react';
-import axios from 'axios';
-import Boards from './components/Boards.jsx';
+import { useState } from 'react';
 import './App.css';
+import Boards from './features/boards/Boards.jsx';
+import NewBoardForm from './features/boards/NewBoardForm.jsx';
+import useBoards from './features/boards/useBoards.js';
+import Cards from './features/cards/Cards.jsx';
+import NewCardForm from './features/cards/NewCardForm.jsx';
+import useCards from './features/cards/useCards.js';
 
-// Backend URL from environment variables
-const VITE_APP_BACKEND_URL = import.meta.env.VITE_APP_BACKEND_URL;
-
-// Fetch all boards from the backend API
-const getAllBoardsAPI = async () => {
-  try {
-    const response = await axios.get(`${VITE_APP_BACKEND_URL}/boards`);
-    return response.data;
-  } catch (error) {
-    console.error('Error fetching boards:', error);
-    return [];
-  }
-};
-
-// Convert API board data to the desired frontend format
-const convertFromAPI = (apiBoard) => {
-  const newBoard = {
-    ...apiBoard,
-    title: apiBoard.title ? apiBoard.title : 'Untitled Board',
-    owner: apiBoard.owner ? apiBoard.owner : 'Unknown Owner',
-    boardId: apiBoard.board_id ? apiBoard.board_id : null,
-  };
-  delete newBoard.board_id;
-  return newBoard;
-};
+const DEFAULT_USER_EMAIL = 'ada@example.com';
 
 function App() {
-  // State to hold the list of boards and the selected board
-  const [boardsData, setBoardsData] = useState([]);
+  const [userEmail] = useState(DEFAULT_USER_EMAIL);
   const [selectedBoardId, setSelectedBoardId] = useState(null);
 
-  const getAllBoards = async () => {
-    const boards = await getAllBoardsAPI();
-    const convertedBoards = boards.map(convertFromAPI);
-    setBoardsData(convertedBoards);
-  };
+  const { boards, addBoard } = useBoards(userEmail);
+  const { cards, addCard, likeCard, unlikeCard, removeCard } = useCards(
+    selectedBoardId,
+    userEmail,
+  );
+  const isLoggedIn = Boolean(userEmail);
 
-  // Fetch boards when the component mounts
-  useEffect(() => {
-    getAllBoards();
-  }, []);
-
-  const selectedBoard =
-    boardsData.find((board) => board.boardId === selectedBoardId) ?? null;
-
-  // Handle board selection
-  const handleSelectBoard = (boardId) => {
-    setSelectedBoardId(boardId);
-  };
+  const selectedBoard = boards.find((board) => board.boardId === selectedBoardId) ?? null;
 
   return (
     <>
@@ -60,13 +29,22 @@ function App() {
       </header>
       <main className="app-main">
         <Boards
-          boards={boardsData}
+          boards={boards}
           selectedBoard={selectedBoard}
-          onSelectBoard={handleSelectBoard}
+          onSelectBoard={setSelectedBoardId}
+        />
+        <Cards
+          cards={cards}
+          selectedBoard={selectedBoard}
+          isLoggedIn={isLoggedIn}
+          onLikeCard={likeCard}
+          onUnlikeCard={unlikeCard}
+          onDeleteCard={removeCard}
         />
 
-        <aside className="forms-container">
-          {/* Forms for adding new boards and cards will go here */}
+        <aside className="forms-section">
+          <NewBoardForm onNewBoard={addBoard} />
+          {selectedBoard && <NewCardForm onNewCard={addCard} />}
         </aside>
       </main>
     </>

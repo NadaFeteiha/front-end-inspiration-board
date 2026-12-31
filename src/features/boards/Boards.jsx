@@ -14,21 +14,17 @@ const Boards = ({ boards, selectedBoard, onSelectBoard }) => {
   return (
     <section className="boards-section">
       <div className="boards-container">
-        <h2 className="section-badge">BOARDS</h2>
+        <h2 className="section-badge">Boards</h2>
         <ol className="boards-box">{boardList}</ol>
       </div>
 
       <div className="selected-board-container">
-        <h2 className="section-badge">SELECTED BOARD</h2>
-        {selectedBoard ? (
-          <p className="selected-board-details">
-            {selectedBoard.title} - {selectedBoard.owner}
-          </p>
-        ) : (
-          <p className="selected-board-details">
-            Select a Board from the Board List!
-          </p>
-        )}
+        <h2 className="section-badge">Selected Board</h2>
+        <p className="selected-board-details">
+          {selectedBoard
+            ? `${selectedBoard.title} — by ${selectedBoard.owner}`
+            : 'No board selected yet.'}
+        </p>
       </div>
     </section>
   );
