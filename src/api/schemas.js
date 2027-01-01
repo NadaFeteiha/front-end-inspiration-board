@@ -6,6 +6,7 @@ export const schemas = {
     title: { from: 'title', default: 'Untitled Board' },
     owner: { from: 'owner', default: 'Unknown Owner' },
     cards: { from: 'cards', default: [] },
+    imageUrl: { from: 'image_url', default: '' },
   },
   user: {
     userId: { from: 'user_id', default: null },
@@ -28,12 +29,12 @@ export const schemas = {
 export const convertFromAPI = (apiData, modelType = 'board') => {
   const schema = schemas[modelType];
   const result = {};
-  
+
   for (const [key, config] of Object.entries(schema)) {
     const { from, default: defaultValue, transform } = config;
     let value = apiData[from] ?? defaultValue;
     result[key] = transform ? transform(value) : value;
   }
-  
+
   return result;
 };

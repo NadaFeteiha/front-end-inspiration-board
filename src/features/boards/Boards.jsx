@@ -1,6 +1,12 @@
 import PropTypes from 'prop-types';
+import BoardImageUpload from './BoardImageUpload';
 
-const Boards = ({ boards, selectedBoard, onSelectBoard }) => {
+const Boards = ({
+  boards,
+  selectedBoard,
+  onSelectBoard,
+  onUpdateBoardImage,
+}) => {
   const boardList = boards.map((board) => (
     <li
       key={board.boardId}
@@ -25,6 +31,14 @@ const Boards = ({ boards, selectedBoard, onSelectBoard }) => {
             ? `${selectedBoard.title} — by ${selectedBoard.owner}`
             : 'No board selected yet.'}
         </p>
+
+        {selectedBoard && (
+          <BoardImageUpload
+            key={selectedBoard.boardId}
+            selectedBoard={selectedBoard}
+            onImageUploaded={onUpdateBoardImage}
+          />
+        )}
       </div>
     </section>
   );
@@ -44,6 +58,7 @@ Boards.propTypes = {
     owner: PropTypes.string,
   }),
   onSelectBoard: PropTypes.func.isRequired,
+  onUpdateBoardImage: PropTypes.func.isRequired,
 };
 
 export default Boards;

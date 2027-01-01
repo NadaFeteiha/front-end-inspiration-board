@@ -8,6 +8,22 @@ export const getAllBoards = async () => {
 };
 
 export const createBoard = async (title, email) => {
-  const board = await APIClient.post(endpoints.boards, { title }, {}, userConfig(email));
+  const board = await APIClient.post(
+    endpoints.boards,
+    { title },
+    {},
+    userConfig(email),
+  );
+  return board ? convertFromAPI(board, 'board') : null;
+};
+
+export const uploadBoardImage = async (boardId, file, email) => {
+  const board = await APIClient.post(
+    endpoints.boardImageUpload,
+    file,
+    { boardId },
+    userConfig(email),
+    { rejectOnError: true },
+  );
   return board ? convertFromAPI(board, 'board') : null;
 };

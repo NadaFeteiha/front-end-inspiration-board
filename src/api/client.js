@@ -24,12 +24,13 @@ const APIClient = {
     }
   },
 
-  async post(path, data, slugs = {}, config = {}) {
+  async post(path, data, slugs = {}, config = {}, { rejectOnError = false } = {}) {
     try {
       const response = await axios.post(this.buildURL(path, slugs), data, config);
       return response.data;
     } catch (error) {
       console.error(`Error POST ${path}:`, error);
+      if (rejectOnError) throw error;
       return null;
     }
   },
