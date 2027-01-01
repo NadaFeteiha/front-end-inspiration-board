@@ -2,10 +2,19 @@
   box-sizing: border-box;
 }
 
+.app-shell {
+  min-height: 100svh;
+  background-color: var(--bg);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed;
+}
+
 .app-header {
   padding: 1.25rem 2rem;
   text-align: center;
-  background: #1d1b26;
+  background: rgba(29, 27, 38, 0.82);
   border-bottom: 6px solid #ffd166;
 }
 
@@ -81,7 +90,8 @@
   overflow-wrap: anywhere;
 }
 
-.selected-board-details {
+.selected-board-details,
+.board-image-upload {
   margin: 0;
   padding: 0.9rem 1rem;
   background: #ffffff;
@@ -180,7 +190,9 @@
   text-align: center;
   overflow-wrap: anywhere;
   transform: rotate(-1deg);
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
 }
 
 .cards-list-item:nth-child(4n + 2) {
@@ -349,7 +361,8 @@
 }
 
 .new-board-submit-button,
-.new-card-submit-button {
+.new-card-submit-button,
+.image-upload-button {
   width: 100%;
   cursor: pointer;
   padding: 0.6rem 1rem;
@@ -363,13 +376,15 @@
 }
 
 .new-board-submit-button:hover:not(:disabled),
-.new-card-submit-button:hover:not(:disabled) {
+.new-card-submit-button:hover:not(:disabled),
+.image-upload-button:hover:not(:disabled) {
   transform: translate(-1px, -1px);
   box-shadow: 4px 4px 0 #1d1b26;
 }
 
 .new-board-submit-button:disabled,
-.new-card-submit-button:disabled {
+.new-card-submit-button:disabled,
+.image-upload-button:disabled {
   cursor: not-allowed;
   border-color: #cfc8bc;
   background: #ece6db;
@@ -391,6 +406,22 @@
 .toggle-visibility:hover {
   background: #1d1b26;
   color: #ffffff;
+}
+
+.file-input-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.status-message {
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+
+.status-message.error {
+  color: #c0182e;
 }
 
 @media (max-width: 1000px) {
